@@ -1,0 +1,396 @@
+/* ============================================================
+   style.css — Online Entertainment Website
+   Thiết kế theo đề bài: màu cam/vàng cho customer,
+   màu đen/tối cho admin
+   ============================================================ */
+
+/* --- Reset & Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background: #f5f5f5;
+    color: #333;
+}
+
+a { color: #e66000; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============================================================
+   CUSTOMER LAYOUT MENU (màu vàng cam như đề bài)
+   ============================================================ */
+.customer-nav {
+    background: linear-gradient(to bottom, #ffd700, #f5a500);
+    padding: 0;
+    border-bottom: 3px solid #e66000;
+}
+
+.customer-nav .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    height: 50px;
+}
+
+.customer-nav .brand {
+    font-size: 18px;
+    font-weight: bold;
+    color: #cc3300;
+    text-transform: uppercase;
+    padding: 0 20px;
+    letter-spacing: 1px;
+    flex: 1;
+}
+
+.customer-nav .nav-links {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.customer-nav .nav-links a,
+.customer-nav .nav-links span {
+    display: block;
+    padding: 0 15px;
+    line-height: 50px;
+    color: #333;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.customer-nav .nav-links a:hover { background: rgba(0,0,0,0.1); text-decoration: none; }
+
+/* Dropdown My Account */
+.dropdown { position: relative; }
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 50px; right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    min-width: 160px;
+    z-index: 999;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+}
+.dropdown:hover .dropdown-menu { display: block; }
+.dropdown-menu a {
+    display: block;
+    padding: 8px 15px;
+    color: #333;
+    line-height: normal;
+    border-bottom: 1px solid #eee;
+}
+.dropdown-menu a:hover { background: #f5f5f5; }
+
+/* ============================================================
+   ADMIN LAYOUT MENU (màu đen như đề bài)
+   ============================================================ */
+.admin-nav {
+    background: #1a1a1a;
+    padding: 0;
+    border-bottom: 2px solid #444;
+}
+.admin-nav .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    height: 48px;
+}
+.admin-nav .brand {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffd700;
+    text-transform: uppercase;
+    padding: 0 20px;
+    flex: 1;
+    letter-spacing: 1px;
+}
+.admin-nav .nav-links a {
+    color: #90ee90;
+    font-weight: bold;
+    padding: 0 15px;
+    line-height: 48px;
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+.admin-nav .nav-links { display: flex; }
+.admin-nav .nav-links a:hover { background: #333; text-decoration: none; }
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+.main-content {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* ============================================================
+   VIDEO CARD (Trang chủ)
+   ============================================================ */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.video-card {
+    border: 2px solid #e66000;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.video-card .poster-wrap {
+    display: block;
+    cursor: pointer;
+    border: 2px solid #e66000;
+    margin: 8px;
+}
+
+.video-card .poster-wrap img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.video-card .card-title {
+    background: #e8f0e0;
+    padding: 8px 10px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.video-card .card-actions {
+    padding: 8px 10px;
+    display: flex;
+    gap: 8px;
+}
+
+/* ============================================================
+   BUTTONS (màu cam và xanh như trong đề bài)
+   ============================================================ */
+.btn { 
+    padding: 6px 16px; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 4px; 
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+}
+.btn-like    { background: #4CAF50; color: #fff; }
+.btn-unlike  { background: #5b9bd5; color: #fff; }
+.btn-share   { background: #e66000; color: #fff; }
+.btn-login   { background: #5b9bd5; color: #fff; }
+.btn-create  { background: #4CAF50; color: #fff; }
+.btn-update  { background: #5b9bd5; color: #fff; }
+.btn-delete  { background: #cc3300; color: #fff; }
+.btn-reset   { background: #999;    color: #fff; }
+.btn-send    { background: #e66000; color: #fff; }
+.btn-orange  { background: #e66000; color: #fff; }
+
+.btn:hover { opacity: 0.85; }
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.pagination {
+    text-align: center;
+    margin: 15px 0;
+}
+.pagination a, .pagination span {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 0 2px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #333;
+    border-radius: 3px;
+    font-weight: bold;
+}
+.pagination a:hover { background: #e66000; color: #fff; border-color: #e66000; text-decoration: none; }
+.pagination .active { background: #e66000; color: #fff; border-color: #e66000; }
+
+/* ============================================================
+   FORM STYLES (Login, Register, ...)
+   ============================================================ */
+.form-box {
+    background: #fff;
+    border: 1px solid #ddd;
+    max-width: 500px;
+    margin: 40px auto;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.form-box .form-header {
+    background: #e8f0e0;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #ddd;
+}
+.form-box .form-body {
+    padding: 20px;
+}
+.form-box .form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.form-box .form-group {
+    flex: 1;
+}
+.form-box label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: #555;
+}
+.form-box input[type=text],
+.form-box input[type=password],
+.form-box input[type=email],
+.form-box textarea,
+.form-box select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #e66000;
+    border-radius: 3px;
+    font-size: 14px;
+    outline: none;
+}
+.form-box input:focus, .form-box textarea:focus {
+    border-color: #cc3300;
+}
+.form-box .form-footer {
+    background: #f5f5f5;
+    padding: 12px 20px;
+    text-align: right;
+    border-top: 1px solid #ddd;
+}
+.error-msg  { color: #cc0000; background: #fff0f0; padding: 8px; border-left: 3px solid #cc0000; margin-bottom: 10px; }
+.success-msg{ color: #006600; background: #f0fff0; padding: 8px; border-left: 3px solid #006600; margin-bottom: 10px; }
+
+/* ============================================================
+   ADMIN TAB (Video Edition / Video List)
+   ============================================================ */
+.tab-bar {
+    display: flex;
+    border-bottom: 2px solid #e66000;
+    margin-bottom: 15px;
+}
+.tab-bar a {
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    background: #f5f5f5;
+    color: #333;
+    font-weight: bold;
+    margin-right: 4px;
+    border-radius: 4px 4px 0 0;
+}
+.tab-bar a.active {
+    background: #fff;
+    color: #e66000;
+    border-color: #e66000;
+    border-bottom-color: #fff;
+}
+
+/* ============================================================
+   DATA TABLE (Admin)
+   ============================================================ */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+.data-table th {
+    background: #e66000;
+    color: #fff;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+.data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+.data-table tr:hover { background: #fff8f0; }
+.data-table .table-footer {
+    padding: 8px 10px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* ============================================================
+   DETAIL PAGE
+   ============================================================ */
+.detail-layout {
+    display: flex;
+    gap: 20px;
+}
+.detail-main {
+    flex: 2;
+    background: #fff;
+    border: 1px solid #ddd;
+}
+.detail-sidebar {
+    flex: 1;
+}
+.video-iframe-wrap {
+    border: 2px solid #e66000;
+    margin: 8px;
+}
+.video-iframe-wrap iframe {
+    width: 100%;
+    height: 300px;
+    display: block;
+    border: none;
+}
+.detail-info {
+    padding: 10px;
+}
+.detail-title {
+    background: #e8f0e0;
+    padding: 8px 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-top: 1px solid #ddd;
+}
+.detail-desc {
+    padding: 8px 10px;
+    font-weight: bold;
+    color: #555;
+    font-size: 13px;
+}
+
+/* History sidebar card */
+.history-card {
+    display: flex;
+    gap: 8px;
+    border: 1px solid #e66000;
+    padding: 6px;
+    margin-bottom: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+.history-card img { width: 80px; height: 55px; object-fit: cover; }
+.history-card .h-title { font-size: 12px; font-weight: bold; color: #333; }
+.history-card:hover { background: #fff8f0; }
